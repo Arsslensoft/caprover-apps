@@ -1,0 +1,45 @@
+captainVersion: 5
+services:
+    $$cap_appname:
+        image: ghcr.io/arsslensoft/klavidor-server:$$cap_klavidor_version
+        restart: always
+        environment:
+            KEMLOCK_DOMAIN: https://$$cap_appname.$$cap_root_domain
+            KEMLOCK_SIGNUPS_ALLOWED: $$cap_signups_allowed
+            KEMLOCK_IP_HEADER: X-Forwarded-For
+            KEMLOCK_TRUSTED_PROXIES: 10.0.0.0/8,172.16.0.0/12
+        volumes:
+            - $$cap_appname-data:/data
+        caproverExtra:
+            containerHttpPort: '8080'
+            websocketSupport: 'true'
+caproverOneClickApp:
+    variables:
+        - id: $$cap_klavidor_version
+          label: Klavidor Server version
+          defaultValue: 0.6.0
+          description: The versions are listed at https://github.com/Arsslensoft/Klavidor-Server/releases
+          validRegex: /^([^\s^\/])+$/
+        - id: $$cap_signups_allowed
+          label: Let anyone make an account
+          defaultValue: 'false'
+          description: true or false. With false, the admin invites people.
+          validRegex: /^(true|false)$/
+    instructions:
+        start: |-
+            Klavidor Server is a self-hosted, end-to-end encrypted server and web vault for the Klavidor password manager and authenticator.
+
+            It needs HTTPS: turn on HTTPS for this app before you open it.
+        end: |-
+            Klavidor Server is installed.
+
+            1. Open the app's page in CapRover, choose "Enable HTTPS", then "Force HTTPS".
+            2. Open https://$$cap_appname.$$cap_root_domain
+            3. The setup page asks for a one-time code. It is in the app's log (Deployment, View Logs).
+
+            If you connect another domain, change KEMLOCK_DOMAIN in App Configs to that https:// address.
+            Back up the file server.key apart from the rest of the data. If it is lost, people can't sign in any more.
+    displayName: Klavidor Server
+    isOfficial: true
+    description: Self-hosted, end-to-end encrypted server for the Klavidor password manager and authenticator
+    documentation: https://github.com/Arsslensoft/Klavidor-Server/blob/main/docs/self-hosting.md
