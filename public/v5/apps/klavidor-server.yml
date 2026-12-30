@@ -17,7 +17,7 @@ caproverOneClickApp:
     variables:
         - id: $$cap_klavidor_version
           label: Klavidor Server version
-          defaultValue: 0.7.0
+          defaultValue: 0.7.1
           description: The versions are listed at https://github.com/Arsslensoft/Klavidor-Server/releases
           validRegex: /^([^\s^\/])+$/
         - id: $$cap_signups_allowed
